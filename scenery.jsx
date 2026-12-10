@@ -10,15 +10,26 @@ export function Sky({town,position,moonRadius,large=false}) {
  const info=shadow(position,towns[town].pin,moonRadius),dark=info.fraction**3,night=dark>.6,bay=town==='alder';
  const top=mix([127,173,187],[22,31,53],dark),bottom=mix([255,205,145],[111,127,144],dark);
  const far=mix([173,151,134],[74,94,115],dark),mid=mix([118,132,126],[52,80,95],dark),front=mix([73,97,96],[35,59,74],dark);
+ const total=info.kind==='Total';
  const sx=181,sy=81,r=29,moonX=sx+info.offset*r/sunRadius,m=moonRadius*r/sunRadius;
  const land=bay?'M0 209 25 203 44 206 81 197 119 191 152 194 176 199 186 208 212 215 242 219 281 220 314 213 360 207V255H0Z':'M0 213Q40 185 70 199T140 204Q178 189 210 194T279 208Q318 195 360 199V255H0Z';
  return <svg className="sky" viewBox={large?"0 25 360 217":"0 0 360 252"} role="img" aria-label={towns[town].name+' skyline with simulated Sun and Moon'} preserveAspectRatio="xMidYMid slice">
  <defs><linearGradient id={key('sky')} x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stopColor={top}/><stop offset="1" stopColor={bottom}/></linearGradient>
  <radialGradient id={key('glow')}><stop offset=".2" stopColor="#fff5c3" stopOpacity=".87"/><stop offset=".5" stopColor="#ffdc97" stopOpacity=".36"/><stop offset="1" stopColor="#fff4cc" stopOpacity="0"/></radialGradient>
+ <radialGradient id={key('corona')}>
+  <stop offset=".31" stopColor="#fff5da"/>
+  <stop offset=".47" stopColor="#ffe8b7" stopOpacity=".84"/>
+  <stop offset=".64" stopColor="#b9d1db" stopOpacity=".24"/>
+  <stop offset="1" stopColor="#b9d1db" stopOpacity="0"/>
+ </radialGradient>
  <mask id={key('eclipse')}><rect width="360" height="252" fill="white"/><circle cx={moonX} cy={sy} r={m} fill="black"/></mask>
  <pattern id={key('grain')} width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" fill="none" stroke="#151b29" strokeWidth=".38" opacity=".29"/></pattern>
  </defs><rect width="360" height="252" fill={ref('sky')}/>
  {Array.from({length:42},(_,i)=><circle key={i} cx={(i*71+13)%360} cy={(i*47+7)%147} r={i%4===0?1:.6} fill="#fff3d4" opacity={dark*.86}/>)}
+ {total&&<g>
+  <circle cx={sx} cy={sy} r={r*2.35} fill={ref('corona')}/>
+  {Array.from({length:42},(_,i)=><path key={i} d={`M${sx-1} ${sy-r} Q${sx+2} ${sy-r-11} ${sx+((i*5)%9)-5} ${sy-r-7-(i*13)%28}`} transform={`rotate(${i*360/42} ${sx} ${sy})`} stroke="#ffe8b7" strokeWidth={(i%3+2)*.24} strokeOpacity={.13+(i%6)*.045} fill="none"/>)}
+ </g>}
  <g mask={ref('eclipse')}><circle cx={sx} cy={sy} r={r*2.35} fill={ref('glow')}/><g opacity={.32+dark*.4}>{Array.from({length:48},(_,i)=><path key={i} d={`M${sx} ${sy-r-1}l-.65 -${3+(i*7%11)} 1.25 0Z`} transform={`rotate(${i*7.5} ${sx} ${sy})`} fill="#ffe5ab"/>)}</g><circle cx={sx} cy={sy} r={r} fill="#fff0b0"/></g>
  {dark>.5&&<circle cx={moonX} cy={sy} r={m} fill={mix([82,101,119],[23,31,49],dark)} opacity={dark}/>}
  <g stroke="#fff1ce" opacity={.35-.18*dark} strokeLinecap="round" fill="none">{[0,1,2,3,4,5].map(i=><path key={i} d={`M${(i*71+20)%310} ${102+i*8}q12 -1 30 0m4 0h8`} strokeWidth={i%2?1:1.6}/>)}</g>
