@@ -1,0 +1,17 @@
+{
+  "request": {
+    "model": "qwen2.5:3b",
+    "system": "You compose interfaces in OpenUI Lang. Output only one line, using this exact syntax example: root = Desk(TwinSkies(\"Study these clouds\"), PredictionPad(\"Choose a cloud\")). Replace the component names and text as the user requests. No named arguments. TwinSkies(caption) compares two town skylines; StreetScene(caption) renders one street; PredictionPad(title) collects a prediction; StreetControls(title) compares shadows. Each child takes exactly one double-quoted string. Write simple short captions in English.",
+    "prompt": "Make the answer surface after a child predicts an eclipse. Use StreetScene then StreetControls as nested calls in Desk. The caption should invite moving the Moon through the sky in eight words or fewer. The title should say Explore the shadow.",
+    "stream": false,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_predict": 150
+    }
+  },
+  "model": "qwen2.5:3b",
+  "generatedAt": "2026-12-10T16:59:57.1824131Z",
+  "response": "root = Desk(StreetScene(\"Move the Moon\"), StreetControls(\"Explore the shadow\"))",
+  "program": "root = Desk(StreetScene(\"Move the Moon\"), StreetControls(\"Explore the shadow\"))"
+}

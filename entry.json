@@ -1,0 +1,17 @@
+{
+  "title": "Where did the Sun go?",
+  "oneLine": "Move the Moon between two towns, predict the eclipse, then step into an illustrated street to check your answer.",
+  "hook": "One lighthouse goes dark while the clock tower across the bay stays bright. What changes when the Moon moves?",
+  "howToTry": "Compare the reference skies. Pick a town, drag the Moon, choose an eclipse type and reveal the street. Switch towns without changing the Moon to compare coverage.",
+  "outputs": [
+    "Two illustrated reference skies and a draggable alignment table",
+    "A street-level eclipse and calculated percentage of sunlight covered",
+    "A comparison of your prediction and the simulated result"
+  ],
+  "filmSteps": [
+    "Show Alder Bay and Bell Hill at the initial alignment.",
+    "Choose Total and reveal the street at Alder Bay.",
+    "Switch to Bell Hill at the same alignment to see a partial eclipse.",
+    "Scrub west until the Sun is completely uncovered."
+  ]
+}
